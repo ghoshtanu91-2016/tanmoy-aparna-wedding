@@ -24,10 +24,22 @@ jobs:
           mkdir -p _site/photos
           cp index.html shehnai.mp3 _site/
           python3 - <<'PYCODE'
-          import pathlib, re, json, shutil
-          files = sorted(p for p in pathlib.Path('photos').iterdir() if p.is_file() and re.fullmatch(r'[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)', p.name, re.I))
-          for p in files: shutil.copy2(p, pathlib.Path('_site/photos') / p.name)
-          pathlib.Path('_site/gallery.json').write_text(json.dumps({'photos':[p.as_posix() for p in files]}))
+          import pathlib, re, json, shutil, hashlib
+          files = sorted(p for p in pathlib.Path('photos').iterdir() if p.is_file() and p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'})
+          used = {p.name.lower() for p in files if re.fullmatch(r'[A-Za-z0-9_.-]+', p.name)}
+          entries = []
+          for p in files:
+              name = p.name
+              if not re.fullmatch(r'[A-Za-z0-9_.-]+', name):
+                  stem = re.sub(r'[^A-Za-z0-9_.-]+', '-', p.stem).strip('.-') or 'photo'
+                  digest = hashlib.sha256(p.name.encode()).hexdigest()[:12]
+                  name = f'{stem}-{digest}{p.suffix.lower()}'
+                  while name.lower() in used:
+                      name = 'photo-' + name
+                  used.add(name.lower())
+              shutil.copy2(p, pathlib.Path('_site/photos') / name)
+              entries.append('photos/' + name)
+          pathlib.Path('_site/gallery.json').write_text(json.dumps({'photos': entries}))
           PYCODE
       - uses: actions/upload-pages-artifact@v3
         with:
