@@ -1,0 +1,8 @@
+PHOTO MANAGEMENT — GitHub Pages
+1. Create a public GitHub repository with main branch. Upload all extracted files, including .github/workflows/publish.yml (create this path manually in GitHub if hidden folders are not uploaded). Do not upload the ZIP itself.
+2. Settings > Pages > Build and deployment > Source: GitHub Actions. In Actions, run Publish invitation if needed. Use the deployment URL as the permanent invitation link.
+3. For future photos, sign in to GitHub, open the repository, open photos/, Add file > Upload files, select photos, commit to main. Use names such as 003-reception.jpg, 004-family.jpg. Only letters, digits, underscores, hyphens and dots; JPG, PNG, WEBP. Prefer compressed images under 2 MB.
+4. The workflow rebuilds gallery.json and publishes automatically. Wait for a successful Actions deployment. Guests reopening the same link see new photos. A session already opened retains its current gallery until reload.
+5. Alphabetical filename order controls gallery order; first photo is cover. Rename files to reorder or change cover; delete unwanted files via GitHub. Keep at least one photo. If manifest fails or is empty, embedded original photos are displayed.
+6. GitHub login and repository write access protect editing. Public repository and site expose photos, contact details and audio; only publish material you have permission to share. Deleting from the gallery does not erase Git history or guest copies.
+No separate admin password or server needed. Free public GitHub Pages subject to service limits. Local HTML preview cannot fetch future hosted photos. No RSVP.
